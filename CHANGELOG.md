@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.5.0
+
+- Price all ten thumb-rule quantities with editable local rates. See each amount, the total, cost per floor and cost per square foot. Excel and print exports include the rates and costs.
+- Preview edits, save them on this device or cancel. Six prices are shared with existing calculators. BOQ items retain their saved prices.
+- Restore earlier backups with sample prices for wire, shuttering hire, tiles and water. Use v1.5.0 or later to open backups containing these additional rates.
+
 ## 1.4.0
 
 - Estimate ten residential quantities from built-up sq ft per floor and floor count. Compare per-floor and whole-building quantities, including metric equivalents.

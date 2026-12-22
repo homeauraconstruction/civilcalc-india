@@ -4,15 +4,17 @@ Estimate materials on site, review the arithmetic and prepare a priced bill of q
 
 [Open the calculator](https://homeauraconstruction.github.io/civilcalc-india/) · [Download a standalone copy](https://github.com/homeauraconstruction/civilcalc-india/releases/latest) · [Check the maths](docs/calculations.md) · [Contribute](CONTRIBUTING.md)
 
-**Version 1.4.0** · [Compare a hand calculation](https://homeauraconstruction.github.io/civilcalc-india/#examples/bbs) · [Review a Hindi term](docs/review.md) · [Print a one-page classroom exercise](https://homeauraconstruction.github.io/civilcalc-india/field-check.html)
+**Version 1.5.0** · [Compare a hand calculation](https://homeauraconstruction.github.io/civilcalc-india/#examples/bbs) · [Review a Hindi term](docs/review.md) · [Print a one-page classroom exercise](https://homeauraconstruction.github.io/civilcalc-india/field-check.html)
 
 **Moving from the previous site?** Your browser keeps estimates separately for each address. In the original browser, open **Bill of quantities → Back up JSON** if the old app is still available. On the new site, choose **Restore backup** and check the preview before replacing any local data. Keep the JSON private. Reprint the classroom exercise to get the updated QR code.
 
-## Estimate ten quantities from two inputs
+## Estimate ten quantities and their cost from two inputs
 
 [Open Material thumb rules](https://homeauraconstruction.github.io/civilcalc-india/#materials). Enter **built-up area per floor in sq ft** and **total floors including the ground floor**. For G+1 with 1,000 ft² on each floor, enter 1,000 and 2. For unequal floors, divide the total built-up area by the floor count. The per-floor column then represents an average.
 
-Read the per-floor and whole-building totals, adjust the [sample factors](docs/calculations.md#material-thumb-rules) to match a comparable project and export the estimate using Excel or Print / PDF. Keep it separate from the measured BOQ to avoid counting materials twice. The planning inputs and factors are temporary and excluded from project backups.
+The sample rates give **₹15,24,597.03** for this example, including shuttering hire and water. These are illustrative prices. Select **Edit material rates**, enter local quotes in the units shown and check the revised total. Choose **Save rates** to reuse them in this browser. Cement, steel, bricks, sand, aggregate and paint share prices with the other calculators. Existing BOQ items keep their original prices.
+
+Adjust the [sample factors](docs/calculations.md#material-thumb-rules) for a comparable project and export the estimate using Excel or Print / PDF. Keep it separate from the measured BOQ to avoid counting materials twice. Project backups include saved prices. The area, floor count and factor edits are temporary.
 
 ![Residential material allowances for two floors of 1,000 square feet each](docs/materials.png)
 

@@ -25,6 +25,30 @@ Quantity = total ft² × allowance ÷ 1,000. Binding wire instead uses steel kg 
 
 These figures have no code or design authority. Verify all quantities from drawings and specifications before procurement. Measure plumbing, wiring, fittings, joinery, waterproofing, putty and external works separately. The quick estimate has its own exports to prevent overlaps with the detailed BOQ.
 
+### Pricing the ten allowances
+
+Multiply each full quantity in the quoted unit by its rate, round each line to the nearest paise and sum the lines. Divide that total by the floor count or total built-up area for the two averages. Display rounding can make multiplying an average back out differ by a few paise.
+
+For the 2,000 ft² example, the sample prices give the following check.
+
+| Item | Quantity × illustrative rate | Amount (₹) |
+| --- | --- | ---: |
+| Cement | 900 bags × ₹420 | 3,78,000.00 |
+| Steel | 8,000 kg × ₹70 | 5,60,000.00 |
+| Bricks | 10,500 pieces × ₹9 | 94,500.00 |
+| Sand | 1,800 ft³ × 0.028316846592 × ₹1,800/m³ | 91,746.58 |
+| Coarse aggregate | 2,200 ft³ × 0.028316846592 × ₹1,550/m³ | 96,560.45 |
+| Binding wire | 64 kg × ₹85 | 5,440.00 |
+| Shuttering hire | 2,600 ft² of contact area × ₹25 | 65,000.00 |
+| Tiles | 2,600 ft² × ₹50 | 1,30,000.00 |
+| Paint | 360 L × ₹260 | 93,600.00 |
+| Water | 65,000 L ÷ 1,000 × ₹150 | 9,750.00 |
+| **Total** | **₹762.30/ft² on average** | **15,24,597.03** |
+
+Replace the sample prices with local quotes. Multiply a sand or aggregate quote per ft³ by about 35.3147 to get ₹/m³. For water, divide a tanker price by its capacity in thousands of litres. Set a rate to zero to exclude its cost while retaining the quantity. A blank rate blocks the estimate.
+
+This total covers only the ten lines above. It excludes labour, other work and any transport or taxes outside the quoted rates. Keep it separate from whole-building construction rates. For example, reducing cement to ₹400/bag saves 900 × ₹20 = ₹18,000, without repricing previously saved BOQ items.
+
 ## Wall openings in v1.3.0
 
 One rectangle represents one wall face. Gross area = width × height. Subtract the sum of count × opening width × opening height for all groups. The app converts feet to metres before multiplying and uses 12 significant digits for the net area. The diagram compares proportions only.
