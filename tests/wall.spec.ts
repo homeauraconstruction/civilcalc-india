@@ -138,3 +138,48 @@ test("standalone mobile wall entry handles feet and reset without network", asyn
   await expect(page.getByLabel("Wall width")).toHaveCount(0);
   await expect(page.getByLabel("Net area", { exact: true })).toBeVisible();
 });
+
+test("wall and opening inputs describe their unit in both unit systems", async ({
+  page,
+}) => {
+  const click = (name: string) =>
+    page.getByRole("button", { name, exact: true }).click();
+  const labels = [
+    "Wall width",
+    "Wall height",
+    "Opening 1 width",
+    "Opening 1 height",
+    "Opening 2 width",
+    "Opening 2 height",
+  ];
+  await page.goto("/");
+  await click("Paint");
+  await click("Measure a wall and deduct openings");
+  await click("Add opening");
+  await click("Add opening");
+  for (const label of labels)
+    await expect(
+      page.getByLabel(label, { exact: true }),
+    ).toHaveAccessibleDescription("m");
+  expect(
+    await page
+      .getByLabel("Opening 1 count", { exact: true })
+      .getAttribute("aria-describedby"),
+  ).toBeNull();
+  await click("Imperial");
+  for (const label of labels)
+    await expect(
+      page.getByLabel(label, { exact: true }),
+    ).toHaveAccessibleDescription("ft");
+  await click("Metric");
+  await click("Remove Opening 1");
+  await expect(
+    page.getByLabel("Opening 1 width", { exact: true }),
+  ).toHaveAccessibleDescription("m");
+  await expect(
+    page.getByLabel("Opening 1 height", { exact: true }),
+  ).toHaveAccessibleDescription("m");
+  await expect(page.getByLabel("Opening 2 width", { exact: true })).toHaveCount(
+    0,
+  );
+});

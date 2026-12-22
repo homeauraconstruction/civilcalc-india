@@ -25,6 +25,8 @@ export function WallInputs({ wall, result, change, imperial }: Props) {
     count = false,
   ) {
     const f = count ? 1 : scale;
+    const unitId =
+      "field-" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-unit";
     return (
       <label>
         {label}
@@ -32,6 +34,7 @@ export function WallInputs({ wall, result, change, imperial }: Props) {
           <input
             type="number"
             aria-label={name}
+            aria-describedby={count ? undefined : unitId}
             step={count ? 1 : "any"}
             inputMode={count ? "numeric" : "decimal"}
             value={
@@ -39,7 +42,7 @@ export function WallInputs({ wall, result, change, imperial }: Props) {
             }
             onChange={(e) => update(e.target.valueAsNumber / f)}
           />
-          {!count && <span>{unit}</span>}
+          {!count && <span id={unitId}>{unit}</span>}
         </div>
       </label>
     );
