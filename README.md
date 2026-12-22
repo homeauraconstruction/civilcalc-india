@@ -4,13 +4,21 @@ Estimate materials on site, review the arithmetic and prepare a priced bill of q
 
 [Open the calculator](https://homeauraconstruction.github.io/civilcalc-india/) · [Download a standalone copy](https://github.com/homeauraconstruction/civilcalc-india/releases/latest) · [Check the maths](docs/calculations.md) · [Contribute](CONTRIBUTING.md)
 
-**Version 1.3.0** · [Compare a hand calculation](https://homeauraconstruction.github.io/civilcalc-india/#examples/bbs) · [Review a Hindi term](docs/review.md) · [Print a one-page classroom exercise](https://homeauraconstruction.github.io/civilcalc-india/field-check.html)
+**Version 1.4.0** · [Compare a hand calculation](https://homeauraconstruction.github.io/civilcalc-india/#examples/bbs) · [Review a Hindi term](docs/review.md) · [Print a one-page classroom exercise](https://homeauraconstruction.github.io/civilcalc-india/field-check.html)
 
 **Moving from the previous site?** Your browser keeps estimates separately for each address. In the original browser, open **Bill of quantities → Back up JSON** if the old app is still available. On the new site, choose **Restore backup** and check the preview before replacing any local data. Keep the JSON private. Reprint the classroom exercise to get the updated QR code.
 
+## Estimate ten quantities from two inputs
+
+[Open Material thumb rules](https://homeauraconstruction.github.io/civilcalc-india/#materials). Enter **built-up area per floor in sq ft** and **total floors including the ground floor**. For G+1 with 1,000 ft² on each floor, enter 1,000 and 2. For unequal floors, divide the total built-up area by the floor count. The per-floor column then represents an average.
+
+Read the per-floor and whole-building totals, adjust the [sample factors](docs/calculations.md#material-thumb-rules) to match a comparable project and export the estimate using Excel or Print / PDF. Keep it separate from the measured BOQ to avoid counting materials twice. The planning inputs and factors are temporary and excluded from project backups.
+
+![Residential material allowances for two floors of 1,000 square feet each](docs/materials.png)
+
 ## Try a wall with one door and two windows
 
-[Open CivilCalc India](https://homeauraconstruction.github.io/civilcalc-india/) or [download the standalone app](https://github.com/homeauraconstruction/civilcalc-india/releases/tag/v1.3.0). No account is needed to try this example.
+[Open CivilCalc India](https://homeauraconstruction.github.io/civilcalc-india/) or [download the standalone app](https://github.com/homeauraconstruction/civilcalc-india/releases/latest). No account is needed to try this example.
 
 1. Choose **Paint → Measure a wall and deduct openings**. Enter a 6 m wide, 3 m high wall.
 2. Add a 1 m × 2.1 m door. Add a second opening for two windows, each 1.2 m × 1 m. Use two coats at 10 m²/L and 5% wastage.

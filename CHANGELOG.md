@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.0
+
+- Estimate ten residential quantities from built-up sq ft per floor and floor count. Compare per-floor and whole-building quantities, including metric equivalents.
+- Edit the sample allowances and export a separate Excel or printable PDF estimate. The measured BOQ, backups and existing calculators are unchanged.
+- Document reference examples, scope and exclusions. Use the estimate only for preliminary planning.
+
 ## 1.3.0
 
 - Measure one rectangular wall face in Brickwork, Plaster or Paint. Deduct up to 20 groups of identical openings or enter the net area directly. Check fit, overlap, reveals and applicable measurement rules separately.

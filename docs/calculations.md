@@ -2,6 +2,29 @@
 
 The examples below exercise estimating assumptions. The default rates, bulk density, dry factors, bend geometry, mixture and waste are illustrative. They are not a regional price schedule or a design specification. Check the [engine](../src/engine.ts) and [reference tests](../tests/engine.test.ts) together.
 
+## Material thumb rules
+
+Use this as a rough first pass for a low-rise reinforced concrete house with brick masonry. Input covered built-up area per floor in square feet, excluding open plot area. Count the ground floor once. The app multiplies area by floor count and applies the same factors across the building. It cannot distinguish the actual foundation, roof, stair or floor-by-floor quantities. Increasing the floor count scales the output linearly and does not size the structure.
+
+The [Houseyog guide](https://www.houseyog.com/blog/construction-material-estimation-india-beginner-boq-guide/) supplies residential examples and ranges. We use its example values or midpoints. Shuttering is a rough contact area extrapolated from the example house. The [Aarna Constructions guide](https://aarnaconstructions.com/house-construction-cost-calculator-india/) supplies the two finishing allowances. The two sources differ substantially on some materials, including sand and brick counts. Replace these examples with observed rates from a comparable building when available.
+
+| Material | Sample per 1,000 ft² | G+1 with 1,000 ft² per floor |
+| --- | ---: | ---: |
+| Cement, 50 kg | 450 bags | 900 bags |
+| Reinforcing steel | 4,000 kg | 8,000 kg |
+| Bricks | 5,250 pcs | 10,500 pcs |
+| Sand | 900 ft³ | 1,800 ft³ |
+| Coarse aggregate | 1,100 ft³ | 2,200 ft³ |
+| Binding wire | 32 kg at the sample steel rate | 64 kg |
+| Shuttering contact area | 1,300 ft² | 2,600 ft² |
+| Tiling allowance | 1,300 ft² | 2,600 ft² |
+| Paint | 180 L | 360 L |
+| Water for mixing and curing | 32,500 L | 65,000 L |
+
+Quantity = total ft² × allowance ÷ 1,000. Binding wire instead uses steel kg ÷ 1,000 × kg per tonne (default 8). For example, 8,000 kg of steel gives 8 × 8 = 64 kg of wire. Displayed metric equivalents use 0.3048 m per foot. The app adds no separate wastage and does not round up to packs. Tile area can include wall finishes. Check actual coverage, reuse of shuttering, losses and packaging against the project.
+
+These figures have no code or design authority. Verify all quantities from drawings and specifications before procurement. Measure plumbing, wiring, fittings, joinery, waterproofing, putty and external works separately. The quick estimate has its own exports to prevent overlaps with the detailed BOQ.
+
 ## Wall openings in v1.3.0
 
 One rectangle represents one wall face. Gross area = width × height. Subtract the sum of count × opening width × opening height for all groups. The app converts feet to metres before multiplying and uses 12 significant digits for the net area. The diagram compares proportions only.
