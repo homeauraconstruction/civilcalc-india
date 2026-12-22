@@ -68,6 +68,12 @@ export function workbook(entries: Entry[], project: string) {
   rows.push([], ["Calculation notes"]);
   for (const key of new Set(entries.map((e) => e.key)))
     rows.push([tools[key].title, tools[key].formula]);
+  return sheetBytes(rows, "BOQ");
+}
+export function sheetBytes(
+  rows: (string | number)[][],
+  sheetName: "BOQ" | "Materials",
+) {
   const body = rows
     .map(
       (row, i) =>
@@ -111,7 +117,9 @@ export function workbook(entries: Entry[], project: string) {
         ns +
         '" xmlns:r="' +
         rel +
-        '"><sheets><sheet name="BOQ" sheetId="1" r:id="rId1"/></sheets></workbook>',
+        '"><sheets><sheet name="' +
+        sheetName +
+        '" sheetId="1" r:id="rId1"/></sheets></workbook>',
     ),
     "xl/_rels/workbook.xml.rels": link("worksheet", "worksheets/sheet1.xml"),
     "xl/worksheets/sheet1.xml": strToU8(
@@ -124,13 +132,16 @@ export function workbook(entries: Entry[], project: string) {
   });
 }
 export function download(entries: Entry[], project: string) {
+  downloadSheet(workbook(entries, project), "CivilCalc-BOQ.xlsx");
+}
+export function downloadSheet(bytes: Uint8Array, filename: string) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(
-    new Blob([new Uint8Array(workbook(entries, project))], {
+    new Blob([new Uint8Array(bytes)], {
       type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
     }),
   );
-  a.download = "CivilCalc-BOQ.xlsx";
+  a.download = filename;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 }

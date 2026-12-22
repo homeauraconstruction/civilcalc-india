@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
+import { QuickMaterials } from "./QuickMaterials";
+import { sample } from "./materials";
 import { WallInputs } from "./WallInputs";
 import { measureWall, type Wall } from "./wall";
 import {
@@ -56,6 +58,7 @@ import { BackupPanel } from "./BackupPanel";
 import { Examples } from "./ReviewExamples";
 import "./style.css";
 const icons: Record<string, typeof Box> = {
+  materials: Layers,
   concrete: Box,
   cost: Calculator,
   brick: BrickWall,
@@ -69,13 +72,18 @@ const icons: Record<string, typeof Box> = {
   rates: SlidersHorizontal,
 };
 const groups = [
-  ["Estimation", "cost", "concrete", "brick"],
+  ["Estimation", "materials", "cost", "concrete", "brick"],
   ["Reinforcement", "steel", "bbs", "stirrup"],
   ["Finishing & site", "plaster", "paint", "slope"],
   ["Project", "boq", "rates"],
 ];
 const title = (k: string) =>
-  tools[k]?.title ?? (k === "rates" ? "Material rates" : "Bill of quantities");
+  tools[k]?.title ??
+  (k === "materials"
+    ? "Material thumb rules"
+    : k === "rates"
+      ? "Material rates"
+      : "Bill of quantities");
 const fmt = (n: number, digits = 3) =>
   n > 0 && n < 0.001
     ? n.toPrecision(3)
@@ -114,10 +122,12 @@ function App() {
   const [data, set] = useState(read);
   const { prices, entries, project, dark, imp } = data;
   const [warning, warn] = useState(""),
-    [key, select] = useState("concrete"),
+    [selected, select] = useState("concrete"),
     [open, menu] = useState(false),
     [mark, name] = useState(""),
     [saved, save] = useState(false);
+  const key = hash === "#materials" ? "materials" : selected;
+  const [materialDraft, setMaterialDraft] = useState(sample);
   const [fields, change] = useState<Record<string, Record<string, string>>>({});
   const [walls, setWalls] = useState<Record<string, Wall | undefined>>({});
   const wall = walls[key];
@@ -152,7 +162,11 @@ function App() {
     };
   }, []);
   function go(k: string) {
-    select(k);
+    if (k === "materials") location.hash = "materials";
+    else {
+      select(k);
+      if (hash === "#materials") location.hash = "";
+    }
     menu(false);
     save(false);
     name("");
@@ -283,7 +297,7 @@ function App() {
         </nav>
         <footer>
           <a href="https://github.com/homeauraconstruction/civilcalc-india">
-            v1.3.0 · Open source ↗
+            v1.4.0 · Open source ↗
           </a>
         </footer>
       </aside>
@@ -301,17 +315,21 @@ function App() {
           </span>
           <strong className="mobile">CivilCalc India</strong>
           {!online && <CloudOff aria-label="Offline" />}
-          <div className="switch ml-auto">
-            {["Metric", "Imperial"].map((u, i) => (
-              <button
-                key={u}
-                aria-pressed={imp === !!i}
-                onClick={() => set({ ...data, imp: !!i })}
-              >
-                {u}
-              </button>
-            ))}
-          </div>
+          {key === "materials" ? (
+            <span className="ml-auto" />
+          ) : (
+            <div className="switch ml-auto">
+              {["Metric", "Imperial"].map((u, i) => (
+                <button
+                  key={u}
+                  aria-pressed={imp === !!i}
+                  onClick={() => set({ ...data, imp: !!i })}
+                >
+                  {u}
+                </button>
+              ))}
+            </div>
+          )}
           <button
             className="theme"
             aria-label="Toggle theme"
@@ -351,7 +369,9 @@ function App() {
               </button>
             )}
           </div>
-          {tool ? (
+          {key === "materials" ? (
+            <QuickMaterials draft={materialDraft} update={setMaterialDraft} />
+          ) : tool ? (
             <>
               <div className="hero">
                 <div className="relative z-10">
@@ -717,7 +737,8 @@ function App() {
                     const next = { ...data, ...p };
                     localStorage.setItem("civilcalc-v1", JSON.stringify(next));
                     set(next);
-                      setWalls({});
+                    setWalls({});
+                    setMaterialDraft(sample());
                     updateGroups({});
                     edit({});
                     change({});
@@ -855,9 +876,15 @@ function App() {
             {disclaimer} {tool && "Rates are illustrative until updated."}
           </div>
           <div className="links flex gap-5 flex-wrap noPrint">
-            <a href={"#examples/" + (tool ? key : "concrete")}>
-              Try a worked example →
-            </a>
+            {key === "materials" ? (
+              <a href="https://github.com/homeauraconstruction/civilcalc-india/blob/main/docs/calculations.md#material-thumb-rules">
+                Check the assumptions →
+              </a>
+            ) : (
+              <a href={"#examples/" + (tool ? key : "concrete")}>
+                Try a worked example →
+              </a>
+            )}
             <a href="https://github.com/homeauraconstruction/civilcalc-india/issues/new/choose">
               Report a problem
             </a>
