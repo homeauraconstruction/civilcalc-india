@@ -1,7 +1,17 @@
 import { example } from "./examples.ts";
 import { tools } from "./engine.ts";
+
+const DEVANAGARI_DIGITS = /[०-९]/g;
+
+/** Devanagari digits are the same numbers; compare them with the Latin forms. */
+export function normalizeDigits(input: string): string {
+  return input.replace(DEVANAGARI_DIGITS, (digit) =>
+    String(digit.charCodeAt(0) - 0x0966),
+  );
+}
+
 export function readAnswer(input: string, unit: string) {
-  const value = input.trim();
+  const value = normalizeDigits(input).trim();
   if (!value) return undefined;
   const decimal =
     /^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})+,\d{3})(?:\.\d+)?$/;
@@ -45,7 +55,7 @@ export function compareAnswer(key: string, input: string) {
   const own = readAnswer(input, item.unit);
   if (own === undefined) return;
   // Match the six-decimal example display, without introducing an engineering tolerance.
-  const entered = input.trim().replaceAll(",", "");
+  const entered = normalizeDigits(input).trim().replaceAll(",", "");
   const answer = millionths(
     item.answer.toLocaleString("en-US", {
       useGrouping: false,

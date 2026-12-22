@@ -68,3 +68,17 @@ test("six-place comparisons report the direction and exact worked example", () =
   );
   assert.equal(compareAnswer("paint", ""), undefined);
 });
+
+test("read Devanagari digits as the same numbers", () => {
+  assert.equal(readAnswer("२१", "m"), 21);
+  assert.equal(readAnswer("२०,९०,०००", "INR"), 2090000);
+  assert.equal(readAnswer("५००", "pcs"), 500);
+  assert.equal(
+    compareAnswer("slope", "०")?.comparison,
+    "0.2 m below the displayed result",
+  );
+});
+test("still reject malformed Devanagari answers", () => {
+  for (const value of ["२,०", "-४", "४९९.५"])
+    assert.throws(() => readAnswer(value, value === "४९९.५" ? "pcs" : "m"));
+});
