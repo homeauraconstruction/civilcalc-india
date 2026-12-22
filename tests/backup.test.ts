@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { backup, parseBackup } from "../src/backup.ts";
 import { rates, tools, defaults, calculate } from "../src/engine.ts";
+import { extraRates } from "../src/materials.ts";
 const project = {
   project: "Monsoon & गली",
   prices: { ...rates, Steel: 75 },
@@ -21,6 +22,19 @@ test("backup restores all nine tools, multiple historical rates and Unicode name
   const raw = backup(project);
   assert.deepEqual(parseBackup(raw), project);
   assert.equal(backup(parseBackup(raw)), raw);
+});
+test("optional planning rates travel with backups and reject invalid data", () => {
+  const next = {
+    ...project,
+    planningRates: { ...extraRates, Water: 125.25, Wire: 0 },
+  };
+  assert.deepEqual(parseBackup(backup(next)), next);
+  assert.throws(() =>
+    backup({ ...next, planningRates: { ...extraRates, Wire: -1 } }),
+  );
+  const malformed = JSON.parse(backup(next));
+  delete malformed.planningRates.Tiles;
+  assert.throws(() => parseBackup(JSON.stringify(malformed)));
 });
 test("legacy bar entries and zero-cost projects survive", () => {
   const entries = project.entries.map(({ bends, ...rest }) => rest);

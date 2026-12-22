@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { QuickMaterials } from "./QuickMaterials";
-import { sample } from "./materials";
+import { sample, extraRates } from "./materials";
 import { WallInputs } from "./WallInputs";
 import { measureWall, type Wall } from "./wall";
 import {
@@ -93,6 +93,7 @@ const errorStorage =
   "Browser storage unavailable. Export your work before closing.";
 const initial = {
   prices: rates,
+  planningRates: extraRates,
   entries: [] as Entry[],
   project: "Site estimate",
   dark: false,
@@ -297,7 +298,7 @@ function App() {
         </nav>
         <footer>
           <a href="https://github.com/homeauraconstruction/civilcalc-india">
-            v1.4.0 · Open source ↗
+            v1.5.0 · Open source ↗
           </a>
         </footer>
       </aside>
@@ -370,7 +371,25 @@ function App() {
             )}
           </div>
           {key === "materials" ? (
-            <QuickMaterials draft={materialDraft} update={setMaterialDraft} />
+            <QuickMaterials
+              draft={materialDraft}
+              update={setMaterialDraft}
+              prices={{ ...prices, ...data.planningRates }}
+              savePrices={({
+                Wire,
+                Shuttering,
+                Tiles,
+                Water,
+                ...nextPrices
+              }) => {
+                set({
+                  ...data,
+                  prices: nextPrices,
+                  planningRates: { Wire, Shuttering, Tiles, Water },
+                });
+                edit({});
+              }}
+            />
           ) : tool ? (
             <>
               <div className="hero">
@@ -734,7 +753,11 @@ function App() {
                 <BackupPanel
                   current={data}
                   restore={(p) => {
-                    const next = { ...data, ...p };
+                    const next = {
+                      ...data,
+                      ...p,
+                      planningRates: p.planningRates ?? extraRates,
+                    };
                     localStorage.setItem("civilcalc-v1", JSON.stringify(next));
                     set(next);
                     setWalls({});

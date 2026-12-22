@@ -9,9 +9,11 @@ import {
   type Entry,
   type Material,
 } from "./engine.ts";
+import { extraRates } from "./materials.ts";
 export type Project = {
   project: string;
   prices: typeof rates;
+  planningRates?: typeof extraRates;
   entries: Entry[];
 };
 export const maxBytes = 4 * 1024 * 1024;
@@ -114,17 +116,37 @@ export function parseBackup(raw: string): Project {
   }
   check(parsed?.format === format);
   if (parsed.version !== 1) throw Error("Unsupported backup version.");
-  shape(parsed, ["format", "version", "project", "entries", "prices"]);
-  const { project, entries, prices } = parsed as Project;
+  shape(parsed, [
+    "format",
+    "version",
+    "project",
+    "entries",
+    "prices",
+    "planningRates",
+  ]);
+  const { project, entries, prices, planningRates } = parsed as Project;
   check(text(project, 90) && Array.isArray(entries));
   shape(prices, Object.keys(rates));
   for (const m of Object.keys(rates) as Material[])
     check(number(prices[m], 1e8));
   entries.forEach(validateEntry);
+  if (planningRates !== undefined) {
+    shape(planningRates, Object.keys(extraRates));
+    for (const k of Object.keys(extraRates) as (keyof typeof extraRates)[])
+      check(number(planningRates[k], 1e8));
+    return { project, prices, entries, planningRates };
+  }
   return { project, prices, entries };
 }
-export function backup({ project, entries, prices }: Project) {
-  const raw = JSON.stringify({ format, version: 1, project, prices, entries });
+export function backup({ project, entries, prices, planningRates }: Project) {
+  const raw = JSON.stringify({
+    format,
+    version: 1,
+    project,
+    prices,
+    entries,
+    planningRates,
+  });
   parseBackup(raw);
   return raw;
 }

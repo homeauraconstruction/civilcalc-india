@@ -521,6 +521,7 @@ small {
   margin-top: 22px;
 }
 .materialArea {
+  container-type: inline-size;
   margin-top: 18px;
   background: linear-gradient(120deg, #102b50, #1e55a2);
   border-radius: 12px;
@@ -533,18 +534,24 @@ small {
 }
 .materialArea b {
   display: block;
-  font-size: clamp(22px, 2.2vw, 30px);
+  font-size: clamp(18px, 9cqi, 30px);
   color: white;
   line-height: 1.3;
   margin: 4px 0;
   overflow-wrap: anywhere;
 }
 .materialArea > div {
-  width: 68%;
+  width: 71%;
 }
 .materialArea .storeys {
-  width: 32%;
+  width: 29%;
   right: 3%;
+}
+.materialArea.largeTotal > div {
+  width: 100%;
+}
+.materialArea.largeTotal b {
+  font-size: clamp(15px, 7.5cqi, 26px);
 }
 .planning {
   padding: 16px 18px;
@@ -572,8 +579,56 @@ small {
 }
 .materialTable th:first-child {
   text-align: left;
-  width: 46%;
+  width: 36%;
   font-weight: 600;
+}
+.materialTable th:last-child {
+  width: 25%;
+}
+.materialTable tfoot {
+  background: var(--light);
+}
+.materialTable tfoot th,
+.materialTable tfoot td {
+  padding: 14px 6px;
+}
+.costStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 14px;
+  gap: 6px;
+}
+.costStats div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.costStats div + div {
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+}
+.costStats strong {
+  font-size: 16px;
+}
+.priceEditor {
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+  margin-top: 16px;
+}
+.priceEditor h2 {
+  margin-bottom: 8px;
+}
+.priceEditor label {
+  display: grid;
+  grid-template-columns: 1fr minmax(122px, 50%);
+  align-items: center;
+  margin-top: 10px;
+}
+.priceEditor .field {
+  padding: 0 8px;
+  gap: 4px;
+}
+.materialTable .compactQty {
+  display: none;
 }
 .materialTable thead th {
   background: var(--bg);
@@ -607,19 +662,30 @@ small {
     padding: 14px 20px;
   }
   .materialArea .storeys {
-    width: 100px;
+    width: min(29%, 100px);
   }
   .planning {
     margin-top: 10px;
     padding: 12px 14px;
   }
 }
-@media (max-width: 570px) {
+@media screen and (max-width: 640px),
+  screen and (min-width: 821px) and (max-width: 955px),
+  screen and (min-width: 1061px) and (max-width: 1199px) {
   .matIcon {
     display: none;
   }
+  .materialTable .floorQty {
+    display: none;
+  }
+  .materialTable .compactQty {
+    display: block;
+  }
   .materialTable th:first-child {
-    width: 40%;
+    width: 35%;
+  }
+  .materialTable th:last-child {
+    width: 34%;
   }
   .materialTable table {
     font-size: 13px;
@@ -652,6 +718,15 @@ small {
   }
   .materialTable tr {
     break-inside: avoid;
+  }
+  .materialTable tfoot {
+    display: table-row-group;
+  }
+  .materialTable table {
+    font-size: 12px;
+  }
+  .materialTable small {
+    font-size: 11px;
   }
 }
 .examples {

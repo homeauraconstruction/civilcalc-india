@@ -316,6 +316,6 @@ test("standalone build runs without network", async ({ page, context }) => {
   await page.getByText("Reveal calculation").click();
   await page.getByText("Prepare a review note").click();
   await expect(page.getByLabel("Review note", { exact: true })).toHaveValue(
-    /CivilCalc India v1\.4\.0\n/,
+    /CivilCalc India v1\.5\.0\n/,
   );
 });
